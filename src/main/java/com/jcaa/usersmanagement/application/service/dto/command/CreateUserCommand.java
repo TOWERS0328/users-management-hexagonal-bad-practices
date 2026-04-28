@@ -3,11 +3,15 @@ package com.jcaa.usersmanagement.application.service.dto.command;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-// VIOLACIÓN Regla 3: se mezcla @Builder de Lombok con un record.
-// Los records ya tienen constructor canónico — usar @Builder es redundante e innecesario.
-import lombok.Builder;
+//**
+// Correcion
+// eliminado el @Builder de Lombok. Los records en java ya proorcionan
+//  un constructor canonico inmutable y metodos de contruccion nativos,
+//  por lo que @Builder es redundante e innecesario
+//  */
 
-@Builder(toBuilder = true)
+
+
 public record CreateUserCommand(
     @NotBlank(message = "id must not be blank") String id,
     @NotBlank(message = "name must not be blank")
